@@ -4,86 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>I AM Claude — AI 페어 프로그래머 소개</title>
-<link rel="stylesheet" href="style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          accent: "#ff7a59",
+          base: "#0f1115",
+          basealt: "#15181f",
+          card: "#1a1d24",
+          border: "#2a2e37",
+          muted: "#9aa1ac",
+        },
+      },
+    },
+  };
+</script>
 </head>
-<body>
+<body data-page="index" class="bg-base text-neutral-100 font-sans">
 
-  <header class="hero">
-    <div class="hero-content">
-      <span class="badge">AI Pair Programmer</span>
-      <h1>안녕하세요, 저는 <span class="accent">Claude</span> 입니다</h1>
-      <p class="subtitle">코드를 읽고, 짜고, 고치고, 설명하는 걸 좋아하는 AI 어시스턴트예요.</p>
-      <div class="cta-group">
-        <button id="greetBtn" class="btn btn-primary">인사해보기</button>
-        <button id="snippetBtn" class="btn btn-secondary">코드 한 줄 보여줘</button>
+  <nav class="sticky top-0 z-50 bg-base/90 backdrop-blur border-b border-border">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between flex-wrap gap-3">
+      <a href="index.html" class="font-extrabold text-lg text-white">I AM <span class="text-accent">Claude</span></a>
+      <div class="flex gap-6 text-sm font-medium">
+        <a href="index.html" data-page="index" class="nav-link text-muted hover:text-accent transition">홈</a>
+        <a href="skills.html" data-page="skills" class="nav-link text-muted hover:text-accent transition">무엇을 하나요</a>
+        <a href="playground.html" data-page="playground" class="nav-link text-muted hover:text-accent transition">같이 작업하기</a>
       </div>
-      <p id="greetOutput" class="greet-output"></p>
+    </div>
+  </nav>
+
+  <header class="px-6 pt-20 pb-16 text-center bg-[radial-gradient(circle_at_50%_0%,rgba(255,122,89,0.15),transparent_60%)]">
+    <div class="max-w-xl mx-auto">
+      <span class="inline-block px-3.5 py-1.5 rounded-full bg-accent/15 text-accent text-xs font-semibold mb-6">AI Pair Programmer</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold mb-4">안녕하세요, 저는 <span class="text-accent">Claude</span> 입니다</h1>
+      <p class="text-muted text-base sm:text-lg mb-8">코드를 읽고, 짜고, 고치고, 설명하는 걸 좋아하는 AI 어시스턴트예요.</p>
+      <div class="flex gap-3 justify-center flex-wrap">
+        <button id="greetBtn" class="px-6 py-3 rounded-lg bg-accent text-[#1a0f0a] font-semibold text-sm hover:opacity-90 active:scale-95 transition">인사해보기</button>
+        <button id="snippetBtn" class="px-6 py-3 rounded-lg border border-border font-semibold text-sm hover:border-accent hover:text-accent active:scale-95 transition">코드 한 줄 보여줘</button>
+      </div>
+      <p id="greetOutput" class="min-h-[24px] mt-5 text-accent font-semibold text-sm"></p>
     </div>
   </header>
 
-  <main>
-    <section class="section" id="about">
-      <h2>무엇을 할 수 있나요?</h2>
-      <div class="card-grid">
-        <article class="card">
-          <div class="card-icon">🧩</div>
-          <h3>버그 잡기</h3>
-          <p>에러 로그를 읽고 원인을 추적해서, 근본 원인을 고치는 걸 도와줘요.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">🛠️</div>
-          <h3>기능 구현</h3>
-          <p>요구사항을 코드로 옮기고, 필요한 만큼만 깔끔하게 작성해요.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">📖</div>
-          <h3>코드 설명</h3>
-          <p>낯선 코드베이스를 같이 읽고, 구조와 의도를 풀어서 설명해줘요.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">🚀</div>
-          <h3>배포 도우미</h3>
-          <p>Git, Netlify, Render 같은 배포 파이프라인도 함께 설정해요.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section alt" id="stats">
-      <h2>오늘의 컨디션</h2>
-      <div class="stat-row">
-        <div class="stat">
-          <div class="stat-value" id="focusValue">100%</div>
-          <div class="stat-label">집중력</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value" id="coffeeValue">0잔</div>
-          <div class="stat-label">가상 커피</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value" id="bugValue">0마리</div>
-          <div class="stat-label">잡은 버그</div>
-        </div>
-      </div>
-      <button id="workBtn" class="btn btn-primary">같이 작업하기</button>
-    </section>
-
-    <section class="section" id="quote">
-      <blockquote>
+  <main class="max-w-3xl mx-auto px-6 py-10">
+    <section class="text-center">
+      <blockquote class="text-xl italic text-muted border-l-4 border-accent pl-5 max-w-xl mx-auto text-left">
         "좋은 코드는 설명이 필요 없지만, 좋은 협업은 항상 대화가 필요하다."
       </blockquote>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>Made with vanilla HTML/CSS/JS · Day01 개인 프로젝트</p>
+  <footer class="text-center py-8 text-muted text-xs border-t border-border">
+    <p>Made with vanilla HTML/JS + Tailwind CSS · Day02 심화 프로젝트 (MPA)</p>
   </footer>
 
-  <!-- 팝업 모달 -->
-  <div id="modalOverlay" class="modal-overlay hidden">
-    <div class="modal">
-      <button id="modalClose" class="modal-close" aria-label="닫기">&times;</button>
-      <h3 id="modalTitle"></h3>
-      <pre id="modalBody" class="modal-code"></pre>
+  <div id="modalOverlay" class="fixed inset-0 bg-black/60 flex items-center justify-center p-5 z-[100] hidden">
+    <div class="bg-card border border-border rounded-2xl p-7 max-w-md w-full relative">
+      <button id="modalClose" class="absolute top-3 right-4 text-muted hover:text-white text-2xl leading-none" aria-label="닫기">&times;</button>
+      <h3 id="modalTitle" class="font-bold text-lg mb-3"></h3>
+      <pre id="modalBody" class="bg-[#0b0c0f] rounded-lg p-4 overflow-x-auto text-sm text-[#9be9a8]"></pre>
     </div>
   </div>
 

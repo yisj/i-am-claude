@@ -1,4 +1,15 @@
-// 인사 버튼: 클릭할 때마다 다른 인사 문구를 보여줌
+// 네비게이션 바: 현재 페이지 표시
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPage = document.body.dataset.page;
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    if (link.dataset.page === currentPage) {
+      link.classList.add("text-accent");
+      link.classList.remove("text-muted");
+    }
+  });
+});
+
+// 인사 버튼 (index.html)
 const greetings = [
   "반가워요! 오늘은 어떤 코드를 같이 볼까요?",
   "안녕하세요 :) 버그가 있다면 편하게 붙여넣어 주세요.",
@@ -9,12 +20,14 @@ const greetings = [
 const greetBtn = document.getElementById("greetBtn");
 const greetOutput = document.getElementById("greetOutput");
 
-greetBtn.addEventListener("click", () => {
-  const message = greetings[Math.floor(Math.random() * greetings.length)];
-  greetOutput.textContent = message;
-});
+if (greetBtn) {
+  greetBtn.addEventListener("click", () => {
+    const message = greetings[Math.floor(Math.random() * greetings.length)];
+    greetOutput.textContent = message;
+  });
+}
 
-// 코드 스니펫 버튼: 팝업 모달로 예시 코드 보여주기
+// 코드 스니펫 버튼 (index.html)
 const snippets = [
   {
     title: "배열 중복 제거",
@@ -48,39 +61,42 @@ function closeModal() {
   modalOverlay.classList.add("hidden");
 }
 
-snippetBtn.addEventListener("click", () => {
-  const pick = snippets[Math.floor(Math.random() * snippets.length)];
-  openModal(pick.title, pick.code);
-});
+if (snippetBtn) {
+  snippetBtn.addEventListener("click", () => {
+    const pick = snippets[Math.floor(Math.random() * snippets.length)];
+    openModal(pick.title, pick.code);
+  });
+  modalClose.addEventListener("click", closeModal);
+  modalOverlay.addEventListener("click", (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+}
 
-modalClose.addEventListener("click", closeModal);
-modalOverlay.addEventListener("click", (e) => {
-  if (e.target === modalOverlay) closeModal();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
-});
-
-// 작업하기 버튼: 클릭할 때마다 스탯이 변화 (게이미피케이션 느낌의 상호작용)
+// 작업하기 버튼 (playground.html)
 const workBtn = document.getElementById("workBtn");
 const focusValue = document.getElementById("focusValue");
 const coffeeValue = document.getElementById("coffeeValue");
 const bugValue = document.getElementById("bugValue");
 
-let focus = 100;
-let coffee = 0;
-let bugs = 0;
+if (workBtn) {
+  let focus = 100;
+  let coffee = 0;
+  let bugs = 0;
 
-workBtn.addEventListener("click", () => {
-  focus = Math.max(20, focus - Math.floor(Math.random() * 8));
-  coffee += 1;
-  bugs += Math.random() > 0.4 ? 1 : 0;
+  workBtn.addEventListener("click", () => {
+    focus = Math.max(20, focus - Math.floor(Math.random() * 8));
+    coffee += 1;
+    bugs += Math.random() > 0.4 ? 1 : 0;
 
-  focusValue.textContent = `${focus}%`;
-  coffeeValue.textContent = `${coffee}잔`;
-  bugValue.textContent = `${bugs}마리`;
+    focusValue.textContent = `${focus}%`;
+    coffeeValue.textContent = `${coffee}잔`;
+    bugValue.textContent = `${bugs}마리`;
 
-  if (focus <= 20) {
-    workBtn.textContent = "쉬어야 할 때예요 ☕";
-  }
-});
+    if (focus <= 20) {
+      workBtn.textContent = "쉬어야 할 때예요 ☕";
+    }
+  });
+}
